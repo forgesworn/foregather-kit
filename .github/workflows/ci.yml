@@ -43,7 +43,17 @@ jobs:
       - run: cargo deny check licenses sources
       - run: |
           [[ "$(cargo audit --version 2>/dev/null)" == *' 0.22.1' ]] || cargo install cargo-audit --version 0.22.1 --locked --force
-      - run: cargo audit
+      - name: cargo audit
+        run: |
+          # .cargo/audit.toml ignores RUSTSEC-2026-0620 only while every build
+          # uses a stable compiler; fail here if that changes.
+          grep -E -q '^channel = "(stable|[0-9]+\.[0-9]+(\.[0-9]+)?)"$' rust-toolchain.toml \
+            || { echo "RUSTSEC-2026-0620 exception requires a stable rust-toolchain.toml" >&2; exit 1; }
+          if grep -R -n -E '^[[:space:]]*(- run: )?(cargo \+nightly|rustup (toolchain install|default) nightly)|^[[:space:]]*- uses: [^ ]*rust-toolchain@nightly|^[[:space:]]*toolchain: nightly' .github/workflows; then
+            echo "RUSTSEC-2026-0620 exception requires stable builds" >&2
+            exit 1
+          fi
+          cargo audit
       - name: Container packaging and runtime
         env:
           FOREGATHER_ENABLE_LIVE: '1'
