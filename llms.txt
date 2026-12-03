@@ -2,6 +2,8 @@
 
 > Portable invitation transfer, spoken verification and experimental live pairing in Rust/WASM. MIT, Copyright (c) 2026 TheCryptoDonkey. Self-hostable with no required hosted service.
 
+Needs: Rust 1.94+, WASM in a browser, or Swift/Kotlin. No account, no money. Network only to your own optional resolver; live pairing needs the experimental-live feature.
+
 This is a navigation index for readers and AI tools, not a guarantee of indexing.
 Foregather returns application input for explicit review. Applications own room
 admission, identity, membership, consent, replay policy and continuing traffic.

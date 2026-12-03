@@ -2,6 +2,8 @@
 
 Secure invitations and pairing, on your terms.
 
+**Needs:** Rust 1.94+, WASM in a browser, or Swift/Kotlin. No account, no money. Network only to your own optional resolver; live pairing needs the experimental-live feature.
+
 Foregather is a portable Rust library for transferring encrypted invitations,
 with a WASM browser package and an optional self-hosted ciphertext resolver.
 It works without a ForgeSworn account, hosted endpoint or third-party product.
