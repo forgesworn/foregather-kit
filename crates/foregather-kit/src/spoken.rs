@@ -1,7 +1,7 @@
 //! Frozen Spoken Token v2 words profile. Tokens prove shared-secret knowledge,
 //! not personal identity. Applications own replay tracking and attempt limits.
 use crate::{InvalidInvitation, Result};
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;
 use zeroize::Zeroizing;
 

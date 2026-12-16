@@ -5,7 +5,13 @@ use sha2::{Digest, Sha256};
 fn frozen_wordlist_and_spoken_v2_reference_vectors() {
     let wordlist = include_str!("../src/en-v1.txt");
     assert_eq!(wordlist.lines().count(), 2048);
-    assert_eq!(format!("{:x}", Sha256::digest(wordlist)), WORDLIST_SHA256);
+    assert_eq!(
+        Sha256::digest(wordlist)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>(),
+        WORDLIST_SHA256
+    );
     let mut secret = [0; 32];
     secret[31] = 1;
     let bytes = derive_bytes(&secret, "test", 0, None).unwrap();
