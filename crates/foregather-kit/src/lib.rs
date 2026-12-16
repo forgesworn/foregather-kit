@@ -349,7 +349,7 @@ pub fn seal(
     let aad = profile.aad(id, expires);
     let ciphertext = cipher
         .encrypt(
-            Nonce::from_slice(&nonce),
+            &Nonce::from(nonce),
             Payload {
                 msg: &plaintext,
                 aad: aad.as_bytes(),
@@ -382,7 +382,7 @@ pub fn open(
     let plaintext = Zeroizing::new(
         cipher
             .decrypt(
-                Nonce::from_slice(&nonce),
+                &Nonce::from(nonce),
                 Payload {
                     msg: &ciphertext,
                     aad: aad.as_bytes(),

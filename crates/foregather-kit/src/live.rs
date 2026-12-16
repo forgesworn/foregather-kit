@@ -510,7 +510,7 @@ impl Exchange {
 }
 
 fn proof(key: &[u8], transcript: &[u8], role: Role) -> Result<[u8; 32]> {
-    let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(key).map_err(|_| InvalidInvitation)?;
+    let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(key).map_err(|_| InvalidInvitation)?;
     mac.update(&framed(&[
         PROFILE.as_bytes(),
         b"confirmation",
@@ -548,7 +548,7 @@ impl PendingConfirmation {
             return Err(InvalidInvitation);
         }
         let peer: [u8; 32] = array(peer_proof)?;
-        let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(self.confirm_receive.as_ref())
+        let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(self.confirm_receive.as_ref())
             .map_err(|_| InvalidInvitation)?;
         mac.update(&framed(&[
             PROFILE.as_bytes(),
@@ -638,7 +638,7 @@ impl Channel {
         let ciphertext = Aes256Gcm::new_from_slice(self.send.as_ref())
             .map_err(|_| InvalidInvitation)?
             .encrypt(
-                Nonce::from_slice(&nonce),
+                &Nonce::from(nonce),
                 Payload {
                     msg: payload,
                     aad: &self.aad(self.role, seq),
@@ -672,7 +672,7 @@ impl Channel {
             Aes256Gcm::new_from_slice(self.receive.as_ref())
                 .map_err(|_| InvalidInvitation)?
                 .decrypt(
-                    Nonce::from_slice(&nonce),
+                    &Nonce::from(nonce),
                     Payload {
                         msg: &ciphertext,
                         aad: &self.aad(self.role.opposite(), packet.seq),
