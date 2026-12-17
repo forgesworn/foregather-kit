@@ -46,10 +46,11 @@ def bundle(packages):
     return "".join(sections).rstrip() + "\n"
 
 
-qr_source = (root / "packages/browser/src/vendor/qrcodegen.ts").read_text()
-qr_notice = "\n".join(line.rstrip() for line in qr_source[:qr_source.index('*/') + 2].splitlines())
-js_notice = (root / "node_modules/jsqr/LICENSE").read_text().rstrip() + "\n"
-qr_licences = "\n\nQR presentation dependencies\n\nProject Nayuki QR-Code-generator\nPinned commit: 3c6d0b3cefb4e049dc337e82237c9644399716a8\n" + qr_notice + "\n\njsQR 1.4.0, Copyright (c) Cosmo Wolfe and contributors\nSource: https://github.com/cozmo/jsQR\n" + js_notice
+qr = root / "node_modules/@forgesworn/qr"
+qr_version = json.loads((qr / "package.json").read_text())["version"]
+qr_licences = f"\n\n@forgesworn/qr {qr_version}\n\n"
+for notice in [qr / "LICENSE", qr / "THIRD_PARTY_NOTICES.md", *sorted((qr / "licenses").glob("*.txt"))]:
+    qr_licences += notice.name + "\n" + notice.read_text().rstrip() + "\n\n"
 browser = graph("wasm32-unknown-unknown", {"foregather-wasm"})
 host = subprocess.check_output(["rustc", "-vV"], text=True, cwd=root).split("host: ")[1].splitlines()[0]
 native = graph(host, {"foregather-kit", "foregather-server", "foregather-ffi"})

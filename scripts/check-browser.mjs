@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 const root = new URL('../packages/browser/dist/',import.meta.url);
 const vectors=JSON.parse(readFileSync(new URL('../crates/foregather-kit/vectors/kithmoot-short-invitation-v1.json',import.meta.url)));
-const allowed=new Set(['index.mjs','foregather_wasm.js','foregather_wasm_bg.wasm','stored-api.mjs','resolver.mjs','transport.mjs','flow.mjs','handoff.mjs','qr.mjs','qrcodegen.mjs','jsqr.mjs','stored.mjs','foregather_stored.js','foregather_stored_bg.wasm']);
+const allowed=new Set(['index.mjs','foregather_wasm.js','foregather_wasm_bg.wasm','stored-api.mjs','resolver.mjs','transport.mjs','flow.mjs','handoff.mjs','qr.mjs','qr.wasm','stored.mjs','foregather_stored.js','foregather_stored_bg.wasm']);
 const server=createServer((request,response)=>{
   const name=new URL(request.url,'http://localhost').pathname.slice(1);
   response.setHeader('Cache-Control','no-store');
