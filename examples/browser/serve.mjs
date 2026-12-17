@@ -7,12 +7,12 @@ const upstream=new URL(process.env.FOREGATHER_RESOLVER_URL??'http://127.0.0.1:87
 if(upstream.protocol!=='http:'||!['127.0.0.1','localhost','[::1]'].includes(upstream.hostname)||upstream.username||upstream.password||upstream.search||upstream.hash||upstream.pathname!=='/')throw Error('Demo resolver must be loopback HTTP');
 const files=new Map([
   ['/demo.mjs',new URL('demo.mjs',import.meta.url)],
-  ...['index.mjs','foregather_wasm.js','foregather_wasm_bg.wasm','stored-api.mjs','resolver.mjs','transport.mjs','flow.mjs','handoff.mjs','qr.mjs','qrcodegen.mjs','jsqr.mjs','stored.mjs','foregather_stored.js','foregather_stored_bg.wasm'].map(name=>[`/pkg/${name}`,new URL(`../../packages/browser/dist/${name}`,import.meta.url)]),
+  ...['index.mjs','foregather_wasm.js','foregather_wasm_bg.wasm','stored-api.mjs','resolver.mjs','transport.mjs','flow.mjs','handoff.mjs','qr.mjs','qr.wasm','stored.mjs','foregather_stored.js','foregather_stored_bg.wasm'].map(name=>[`/pkg/${name}`,new URL(`../../packages/browser/dist/${name}`,import.meta.url)]),
 ]);
 let origin;
 const server=createServer(async(req,res)=>{
   for(const [name,value] of [['Cache-Control','no-store'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],
-    ['Content-Security-Policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"]])res.setHeader(name,value);
+    ['Content-Security-Policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"]])res.setHeader(name,value);
   if(req.headers.host!==new URL(origin).host){res.writeHead(403).end();return;}
   const url=new URL(req.url,origin);
   if(url.search){res.writeHead(400).end();return;}

@@ -1,2 +1,0 @@
-# Preserve the verified upstream source bytes, including its original whitespace.
-packages/browser/src/vendor/qrcodegen.ts whitespace=-blank-at-eol

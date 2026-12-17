@@ -16,6 +16,7 @@ try {
   assert.ok(packed.files.some(f=>f.path==='dist/foregather_wasm_bg.wasm'));
   assert.ok(packed.files.some(f=>f.path==='dist/foregather_stored_bg.wasm'));
   assert.ok(packed.files.some(f=>f.path==='dist/qr.mjs'));
+  assert.ok(packed.files.some(f=>f.path==='dist/qr.wasm'));
   assert.ok(packed.files.some(f=>f.path==='dist/index.d.ts'));
   assert.ok(packed.files.some(f=>f.path==='THIRD_PARTY_LICENSES.txt'));
   writeFileSync(join(dir,'package.json'),JSON.stringify({type:'module',private:true}));

@@ -30,5 +30,6 @@ fallback, and communicate the private secret separately.
 
 Local Chromium checks paint the SVG, decode its pixels and exercise scanner
 cleanup with a simulated canvas media stream. This is not physical-camera or
-Safari/Android acceptance. The optional QR entry uses bundled Project Nayuki
-and jsQR code with preserved licence texts; it performs no remote runtime fetches.
+Safari/Android acceptance. The optional QR entry bundles @forgesworn/qr and its notices.
+Serve qr.wasm beside qr.mjs. Allow blob workers and wasm-unsafe-eval for the
+camera reader. The worker uses TypeScript when WASM cannot load.

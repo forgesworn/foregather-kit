@@ -26,7 +26,7 @@ try {
   const grants=createCreationGrantClient({apiUrl:upstream+'/v1/',allowLoopbackHttp:true}),client=createLiveRelayClient({apiUrl:upstream+'/v1/',allowLoopbackHttp:true});
   const assets=new Map(readdirSync(new URL('../../packages/browser/dist/',import.meta.url)).filter(name=>/^[a-zA-Z0-9_-]+\.(?:mjs|js|wasm)$/.test(name)).map(name=>['/pkg/'+name,new URL('../../packages/browser/dist/'+name,import.meta.url)]));
   server=createServer(async(req,res)=>{
-    for(const [name,value] of [['Cache-Control','no-store'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"]])res.setHeader(name,value);
+    for(const [name,value] of [['Cache-Control','no-store'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; connect-src 'self'; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"]])res.setHeader(name,value);
     if(req.headers.host!==new URL(origin).host){res.writeHead(403).end();return;}
     const url=new URL(req.url,origin);if(url.search){res.writeHead(400).end();return;}
     try {

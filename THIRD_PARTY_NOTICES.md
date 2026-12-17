@@ -31,11 +31,9 @@ the tagged upstream repository and crates.io; no UniFFI source is modified.
 Kotlin consumers use JNA 5.19.1 (Apache-2.0 OR LGPL-2.1-or-later; Apache-2.0 is
 selected), pinned to the Maven Central artifact checksum by the native builder.
 
-QR generation vendors Project Nayuki's MIT TypeScript source, commit
-`3c6d0b3cefb4e049dc337e82237c9644399716a8`, preserving its copyright/licence
-header. QR decoding bundles jsQR 1.4.0 (Apache-2.0), pinned in package-lock.json.
-The package's optional `/qr` entry loads these local assets; it makes no external
-runtime requests. Their licence texts are included in browser distributions.
+The optional QR entry bundles @forgesworn/qr (MIT) and its Rust WebAssembly
+reader from the pinned npm package. Browser distributions include the QR and
+compiler runtime notices.
 
 Playwright is an Apache-2.0 development-only browser test dependency, recorded
 in package-lock.json. It is not in the published runtime browser package.
