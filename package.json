@@ -23,7 +23,7 @@
   "devDependencies": {
     "@forgesworn/qr": "0.3.20",
     "esbuild": "0.28.2",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "typescript": "5.9.3"
   }
 }
